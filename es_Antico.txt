@@ -1,0 +1,38 @@
+<html>
+<body>
+
+<p id="professionista"></p>
+
+<script>
+var text, parser, xmlDoc;
+
+
+
+
+
+    var text = 
+            "<calciatori>" +
+                "<calciatore>"+
+                "<nome>Franca</nome>" +
+                "<cognome>Wesley</cognome>" +
+                "<squadra>Roma</squadra>" +
+                "<N_maglia>2</N_maglia>" +
+                "<anno>2003</anno>" +
+            "</calciatori>";
+
+
+parser = new DOMParser();
+xmlDoc = parser.parseFromString(text,"text/xml");
+
+document.getElementById("professionista").innerHTML =
+
+"&nbsp;&nbsp;&nbsp;&nbsp;"+ /*per lasciare spazio all'inizio*/
+
+xmlDoc.getElementsByTagName("N_maglia")[0].childNodes[0].nodeValue+ "<br><br>"+
+xmlDoc.getElementsByTagName("cognome")[0].childNodes[0].nodeValue + "<br><br>" +
+xmlDoc.getElementsByTagName("nome")[0].childNodes[0].nodeValue;
+
+</script>
+
+</body>
+</html>
